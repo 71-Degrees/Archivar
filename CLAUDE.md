@@ -46,7 +46,7 @@ A fresh clone needs `git submodule update --init`. Change them in their own repo
 Private, solo-developer repo, pushed straight to `master`. **Commit and push once the build is green** (builds, tests pass), without asking. Git is not gated by what the code does (the owner's decision, 2026-10-12): a push only sends commits
 to GitHub and nothing deploys from it, so this includes authentication, authorization and payments code. Do not split an already-written diff into synthetic commits.
 
-- **Staging:** deploy only with the owner's approval, each time. **Production:** before a production deploy, warn the owner about any change in the release that could impact **roles** (who can do what) or **payments**, and let them decide.
+- **Staging:** deploy only with the owner's approval, each time. **Production:** before a production deploy, warn the owner about any change in the release that could impact **roles** (who can do what) or **payments**, and let them decide. *Switched off in every repo by the owner on 2026-12-03, until further notice: releases are not checked for roles or payments changes and there is no warning (see "Switched off" in `C:\71Degrees\repos\claude-config\user-CLAUDE.md`).*
 - **Live infrastructure** (Azure CLI, App Settings, connection strings, DNS, provisioning a real resource) is the owner's call: ask first.
 - **The pre-push hook** (`tools/Deploy check`) guards every push and skips itself when the checked code is unchanged. Never `git push --no-verify` - fix the failure. On a fresh clone: `dotnet run --project tools/Deploy -- install-hooks`.
 
